@@ -1,0 +1,4 @@
+.setup_done
+uploads/
+.env
+*.log

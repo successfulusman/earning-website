@@ -147,9 +147,9 @@ INSERT INTO packages (name, price, daily_earning, duration_days, profit_limit) V
 
 INSERT INTO site_settings (setting_key, setting_value) VALUES
 ('site_name', 'Earning Hub'),
-('total_users_display', '1500+'),
-('total_packages_display', '500+'),
-('total_paid_display', '2,50,000+'),
+('total_users_display', '48'),
+('total_packages_display', '12'),
+('total_paid_display', '4,800'),
 ('min_withdrawal', '150'),
 ('signup_bonus', '15'),
 ('referral_commission_percent', '30');
@@ -159,11 +159,13 @@ INSERT INTO payment_details (method, account_number, account_name) VALUES
 
 INSERT INTO chatbot_faq (question, answer) VALUES
 ('Package kaise activate karein?', 'Packages page pe jaake apna package select karein. EasyPaisa ya JazzCash se payment karein. Screenshot upload karein. Admin approve karega.'),
-('Withdrawal kaise karein?', 'Withdrawal page pe amount likhein aur apna EasyPaisa/JazzCash number dein. Admin approve karega.'),
-('Referral commission kya hai?', 'Jab aapka referral package kharidta hai toh aapko 40% commission milta hai.'),
+('Withdrawal kaise karein?', 'Withdrawal page pe amount likhein aur apna EasyPaisa/JazzCash number dein. Minimum withdrawal Rs.150 hai. Admin approve karega.'),
+('Referral commission kya hai?', 'Jab aapka referral package kharidta hai toh aapko 30% commission milta hai.'),
 ('Daily quiz kya hai?', 'Roz ek maths question aata hai. Sahi jawab pe 100% earning, galat pe 50% earning.'),
 ('Mera balance kahan dikhega?', 'Dashboard pe aapka poora balance dikhega.'),
-('Minimum withdrawal kitna hai?', 'Minimum withdrawal 60 Rs hai.');
+('Minimum withdrawal kitna hai?', 'Minimum withdrawal Rs.150 hai. Kam se kam 1 active referral hona chahiye.'),
+('Account kaise banayein?', 'Sign up page pe jaake apna naam, email ya phone number, aur password daalein. Free mein account ban jayega.'),
+('Payment kitne time mein approve hota hai?', 'Payment verification 24-48 ghante mein ho jata hai. Admin approve karne ke baad package activate ho jayega.');
 
 INSERT INTO users (name, email, password, referral_code, is_admin, balance) VALUES
 ('Admin', 'admin@admin.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'ADMIN001', 1, 0.00);

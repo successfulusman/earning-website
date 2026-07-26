@@ -1,6 +1,7 @@
 <?php
 require_once 'setup.php';
 require_once 'includes/functions.php';
+autoGenerateQuiz();
 $pageTitle = t('home');
 require_once 'includes/header.php';
 $packages = getActivePackages();
@@ -16,9 +17,9 @@ $paymentDetails = getPaymentDetails();
         <h1 class="display-4 fw-bold mb-3"><?= t('home') ?>! <?= t('today_earning') ?></h1>
         <p class="lead mb-4"><?= t('amount_send_message') ?></p>
         <?php if (!isLoggedIn()): ?>
-            <a href="signup.php" class="btn btn-light btn-lg px-5 fw-bold"><i class="fas fa-rocket me-2"></i><?= t('signup') ?></a>
+            <a href="signup.php" class="btn btn-signup-hero"><i class="fas fa-rocket me-2"></i><?= t('signup') ?></a>
         <?php else: ?>
-            <a href="dashboard.php" class="btn btn-light btn-lg px-5 fw-bold"><i class="fas fa-tachometer-alt me-2"></i><?= t('dashboard') ?></a>
+            <a href="dashboard.php" class="btn btn-dashboard-hero"><i class="fas fa-tachometer-alt me-2"></i><?= t('dashboard') ?></a>
         <?php endif; ?>
     </div>
 </section>
@@ -33,6 +34,7 @@ $paymentDetails = getPaymentDetails();
                         <i class="fas fa-users fa-3x mb-3" style="color: var(--primary);"></i>
                         <h2 class="fw-bold" style="color: var(--primary);"><?= $totalUsers ?></h2>
                         <p class="text-muted mb-0"><?= t('total_referrals') ?></p>
+                        <small class="text-muted">Verified Members</small>
                     </div>
                 </div>
             </div>
@@ -66,7 +68,7 @@ $paymentDetails = getPaymentDetails();
             <div class="col-md-3 mb-4 text-center">
                 <div class="step-circle mx-auto mb-3" style="background: var(--gradient-primary);">1</div>
                 <h5 style="color: var(--primary);"><?= t('signup') ?></h5>
-                <p class="text-muted">Free mein account banayein aur Rs.15 bonus paayein</p>
+                <p class="text-muted">Free mein account banayein</p>
             </div>
             <div class="col-md-3 mb-4 text-center">
                 <div class="step-circle mx-auto mb-3" style="background: var(--gradient-success);">2</div>
@@ -140,15 +142,15 @@ $paymentDetails = getPaymentDetails();
 </section>
 
 <!-- Referral Section -->
-<section class="py-5" style="background: var(--gradient-purple);">
+<section class="py-5" style="background: var(--gradient-primary);">
     <div class="container text-center text-white">
         <h2 class="fw-bold mb-3"><i class="fas fa-user-friends me-2"></i>Refer & Earn</h2>
-        <p class="lead mb-4">Apne doston ko invite karein aur 40% commission paayein!</p>
+        <p class="lead mb-4">Apne doston ko invite karein aur commission paayein!</p>
         <div class="row justify-content-center">
             <div class="col-md-4 mb-3">
                 <div class="card bg-white text-dark stat-card">
                     <div class="card-body">
-                        <h3 style="color: var(--primary);">40%</h3>
+                        <h3 style="color: var(--primary);">30%</h3>
                         <p class="mb-0">Referral Commission</p>
                     </div>
                 </div>
@@ -156,8 +158,8 @@ $paymentDetails = getPaymentDetails();
             <div class="col-md-4 mb-3">
                 <div class="card bg-white text-dark stat-card">
                     <div class="card-body">
-                        <h3 style="color: var(--success);">Unlimited</h3>
-                        <p class="mb-0">Kitne Bhi Refer Karein</p>
+                        <h3 style="color: var(--success);">Limited</h3>
+                        <p class="mb-0">Active Referrals Per Withdrawal</p>
                     </div>
                 </div>
             </div>

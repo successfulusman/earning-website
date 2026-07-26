@@ -1,6 +1,6 @@
 :root {
-    --primary: #6C63FF;
-    --primary-dark: #5A52D5;
+    --primary: #00C853;
+    --primary-dark: #009624;
     --secondary: #FF6584;
     --success: #00C853;
     --warning: #FFB300;
@@ -9,7 +9,7 @@
     --darker: #16213E;
     --card-bg: #FFFFFF;
     --body-bg: #F0F2F5;
-    --gradient-primary: linear-gradient(135deg, #6C63FF 0%, #4834DF 100%);
+    --gradient-primary: linear-gradient(135deg, #00C853 0%, #009624 100%);
     --gradient-success: linear-gradient(135deg, #00C853 0%, #009624 100%);
     --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
     --gradient-danger: linear-gradient(135deg, #FF5252 0%, #D32F2F 100%);
@@ -18,7 +18,7 @@
     --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
     --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
     --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
-    --shadow-glow: 0 0 30px rgba(108,99,255,0.3);
+    --shadow-glow: 0 0 30px rgba(0,200,83,0.3);
 }
 
 body {
@@ -32,7 +32,7 @@ body {
 .navbar {
     background: var(--gradient-primary) !important;
     padding: 12px 0;
-    box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    box-shadow: 0 4px 20px rgba(0,200,83,0.4);
     border: none;
 }
 
@@ -149,11 +149,11 @@ body {
 
 .btn-primary {
     background: var(--gradient-primary);
-    box-shadow: 0 4px 15px rgba(108,99,255,0.4);
+    box-shadow: 0 4px 15px rgba(0,200,83,0.4);
 }
 
 .btn-primary:hover {
-    box-shadow: 0 6px 25px rgba(108,99,255,0.5);
+    box-shadow: 0 6px 25px rgba(0,200,83,0.5);
     transform: translateY(-2px);
 }
 
@@ -198,7 +198,7 @@ body {
 
 .form-control:focus, .form-select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(108,99,255,0.15);
+    box-shadow: 0 0 0 4px rgba(0,200,83,0.15);
 }
 
 .input-group-text {
@@ -289,6 +289,62 @@ body {
 }
 
 /* ============ HERO / SECTIONS ============ */
+.hero-section {
+    background: linear-gradient(135deg, rgba(0,30,15,0.88), rgba(0,60,30,0.82)),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80') center/cover no-repeat;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-section h1 {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-section .lead {
+    text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+}
+
+.btn-signup-hero {
+    background: linear-gradient(135deg, #00C853 0%, #009624 100%);
+    color: #fff;
+    border: none;
+    padding: 16px 48px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 6px 25px rgba(0,200,83,0.5);
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.btn-signup-hero:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 35px rgba(0,200,83,0.7);
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-dashboard-hero {
+    background: rgba(255,255,255,0.95);
+    color: #1A1A2E;
+    border: none;
+    padding: 16px 48px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-dashboard-hero:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+    color: #1A1A2E;
+    text-decoration: none;
+}
+
 .py-5 {
     padding-top: 3rem !important;
     padding-bottom: 3rem !important;
@@ -339,7 +395,7 @@ footer p {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 20px rgba(108,99,255,0.5);
+    box-shadow: 0 4px 20px rgba(0,200,83,0.5);
     transition: transform 0.3s;
     color: white;
     font-size: 24px;
@@ -347,8 +403,8 @@ footer p {
 }
 
 @keyframes chatPulse {
-    0%, 100% { box-shadow: 0 4px 20px rgba(108,99,255,0.5); }
-    50% { box-shadow: 0 4px 30px rgba(108,99,255,0.8); }
+    0%, 100% { box-shadow: 0 4px 20px rgba(0,200,83,0.5); }
+    50% { box-shadow: 0 4px 30px rgba(0,200,83,0.8); }
 }
 
 #chatbot-toggle:hover {

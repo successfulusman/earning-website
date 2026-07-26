@@ -1,6 +1,6 @@
 <?php
 $setupDone = __DIR__ . '/.setup_done';
-if (!file_exists($setupDone) && isset($_SERVER['RAILWAY_MYSQL_URL'])) {
+if (!file_exists($setupDone)) {
     require_once 'includes/config.php';
 
     $sqlFile = __DIR__ . '/database/database.sql';

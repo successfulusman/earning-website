@@ -1,5 +1,6 @@
 <?php
 require_once 'includes/auth.php';
+autoGenerateQuiz();
 $pageTitle = t('daily_quiz');
 
 $todayQuiz = getTodayQuiz();
@@ -36,30 +37,6 @@ if (!$activePackage) {
 }
 
 if (!$todayQuiz) {
-    $operators = ['+', '-', '*'];
-    $operator = $operators[array_rand($operators)];
-
-    if ($operator === '*') {
-        $a = rand(2, 12);
-        $b = rand(2, 12);
-    } elseif ($operator === '-') {
-        $a = rand(10, 50);
-        $b = rand(1, $a);
-    } else {
-        $a = rand(5, 50);
-        $b = rand(5, 50);
-    }
-
-    $question = "$a $operator $b = ?";
-    $answer = (string) eval("return $a $operator $b;");
-    $today = date('Y-m-d');
-
-    $stmt = $conn->prepare("INSERT INTO daily_quiz (question, answer, quiz_date) VALUES (?, ?, ?)");
-    $stmt->bind_param("sss", $question, $answer, $today);
-    $stmt->execute();
-
-    $todayQuiz = getTodayQuiz();
-}
 
 $hasQuizDone = hasQuizToday($user['id']);
 $result = null;

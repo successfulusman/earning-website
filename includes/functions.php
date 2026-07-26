@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-$langFile = $_SESSION['lang'] ?? 'ur';
+$langFile = $_SESSION['lang'] ?? 'en';
 $langPath = __DIR__ . "/lang/{$langFile}.php";
 if (!file_exists($langPath)) {
     $langPath = __DIR__ . "/lang/ur.php";
@@ -308,4 +308,32 @@ function verifyCsrfToken() {
         return false;
     }
     return hash_equals($_SESSION['csrf_token'], $_POST['csrf_token']);
+}
+
+function autoGenerateQuiz() {
+    global $conn;
+    $today = date('Y-m-d');
+    $check = $conn->prepare("SELECT id FROM daily_quiz WHERE quiz_date = ? LIMIT 1");
+    $check->bind_param("s", $today);
+    $check->execute();
+    if ($check->get_result()->num_rows > 0) return;
+
+    $operators = ['+', '-', '*'];
+    $operator = $operators[array_rand($operators)];
+    if ($operator === '*') {
+        $a = rand(2, 12);
+        $b = rand(2, 12);
+    } elseif ($operator === '-') {
+        $a = rand(10, 50);
+        $b = rand(1, $a);
+    } else {
+        $a = rand(5, 50);
+        $b = rand(5, 50);
+    }
+    $question = "$a $operator $b = ?";
+    $answer = (string) eval("return $a $operator $b;");
+
+    $stmt = $conn->prepare("INSERT INTO daily_quiz (question, answer, quiz_date) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $question, $answer, $today);
+    $stmt->execute();
 }

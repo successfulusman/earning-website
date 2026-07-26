@@ -130,8 +130,8 @@ require_once 'includes/header.php';
                             </div>
                         <?php endif; ?>
 
-                        <div class="alert alert-success text-center">
-                            <i class="fas fa-gift me-2"></i><strong>Rs. <?= SIGNUP_BONUS ?> Free Bonus!</strong> Sign up karein aur turant paayein.
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle me-2"></i><strong>Free Registration</strong> - Abhi sign up karein.
                         </div>
 
                         <form method="POST">

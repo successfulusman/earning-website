@@ -1,5 +1,6 @@
 <?php
 require_once 'includes/auth.php';
+autoGenerateQuiz();
 $pageTitle = t('dashboard');
 
 $activePackage = getActivePackage($user['id']);
@@ -29,7 +30,7 @@ $referralCommission = getReferralCommission($user['id']);
         <!-- Balance Cards -->
         <div class="row mb-4">
             <div class="col-md-2 col-6 mb-3">
-                <div class="card bg-primary text-white border-0 shadow">
+                <div class="card bg-primary text-white border-0 shadow" style="background: linear-gradient(135deg, #00C853 0%, #009624 100%) !important;">
                     <div class="card-body text-center">
                         <i class="fas fa-wallet fa-2x mb-2"></i>
                         <h6><?= t('total_balance') ?></h6>
@@ -65,7 +66,7 @@ $referralCommission = getReferralCommission($user['id']);
                 </div>
             </div>
             <div class="col-md-2 col-6 mb-3">
-                <div class="card text-white border-0 shadow" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card text-white border-0 shadow" style="background: linear-gradient(135deg, #00C853 0%, #009624 100%);">
                     <div class="card-body text-center">
                         <i class="fas fa-hand-holding-usd fa-2x mb-2"></i>
                         <h6>Referral Commission</h6>

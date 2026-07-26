@@ -1,5 +1,10 @@
     <footer class="text-white text-center py-4 mt-5">
         <div class="container">
+            <p class="mb-2">
+                <a href="about.php" class="text-white text-decoration-none me-3">About Us</a>
+                <a href="privacy.php" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                <a href="terms.php" class="text-white text-decoration-none me-3">Terms & Conditions</a>
+            </p>
             <p class="mb-0">&copy; <?= date('Y') ?> <?= getSetting('site_name') ?>. <?= t('all_rights') ?>.</p>
         </div>
     </footer>

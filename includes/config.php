@@ -8,6 +8,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header('X-XSS-Protection: 1; mode=block');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+
 if (isset($_GET['lang']) && in_array($_GET['lang'], ['ur', 'en'])) {
     $_SESSION['lang'] = $_GET['lang'];
 }
@@ -19,12 +25,15 @@ if (isset($_SERVER['RAILWAY_MYSQL_URL'])) {
     define('DB_PASS', $url['pass']);
     define('DB_NAME', ltrim($url['path'], '/'));
     define('BASE_URL', 'https://' . $_SERVER['RAILWAY_PUBLIC_DOMAIN']);
+} elseif (file_exists(__DIR__ . '/../.env.php')) {
+    require_once __DIR__ . '/../.env.php';
 } else {
-    define('DB_HOST', 'localhost');
-    define('DB_USER', 'root');
-    define('DB_PASS', '');
-    define('DB_NAME', 'earning_website');
-    define('BASE_URL', 'http://localhost/earning-website');
+    // InfinityFree / Local settings
+    define('DB_HOST', 'sql112.infinityfree.com');
+    define('DB_USER', 'if0_42500676');
+    define('DB_PASS', 'YULUts9oLqQct');
+    define('DB_NAME', 'if0_42500676_usman');
+    define('BASE_URL', 'http://earning-website.42web.io');
 }
 
 $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);

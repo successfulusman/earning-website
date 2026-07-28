@@ -10,9 +10,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
-header('X-XSS-Protection: 1; mode=block');
-header('Referrer-Policy: strict-origin-when-cross-origin');
-header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 
 if (isset($_GET['lang']) && in_array($_GET['lang'], ['ur', 'en'])) {
     $_SESSION['lang'] = $_GET['lang'];

@@ -6,9 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?= $siteName ?> - Free earning platform. Sign up, complete daily quizzes, and earn rewards.">
     <meta name="robots" content="index, follow">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="google-site-verification" content="p2fmh9Y1g7WiHNQ-iCYkQqjeaIpe0fsH8BqahMx4Hag" />
     <title><?= isset($pageTitle) ? $pageTitle . ' - ' : '' ?><?= $siteName ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap<?= $currentLang === 'ur' ? '.rtl' : '' ?>.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -41,7 +39,7 @@
                             <li class="nav-item"><a class="nav-link text-warning" href="admin/"><i class="fas fa-cog me-1"></i>Admin</a></li>
                         <?php endif; ?>
                         <li class="nav-item"><a class="nav-link" href="logout.php"><i class="fas fa-sign-out-alt me-1"></i><?= t('logout') ?></a></li>
-                    <?php if (!isLoggedIn()): ?>
+                    <?php else: ?>
                         <li class="nav-item"><a class="nav-link" href="login.php"><i class="fas fa-sign-in-alt me-1"></i><?= t('login') ?></a></li>
                         <li class="nav-item"><a class="nav-link btn btn-light text-primary px-3 ms-2" href="signup.php"><i class="fas fa-user-plus me-1"></i><?= t('signup') ?></a></li>
                     <?php endif; ?>

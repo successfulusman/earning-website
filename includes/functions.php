@@ -331,7 +331,9 @@ function autoGenerateQuiz() {
         $b = rand(5, 50);
     }
     $question = "$a $operator $b = ?";
-    $answer = (string) eval("return $a $operator $b;");
+    if ($operator === '+') { $answer = (string)($a + $b); }
+    elseif ($operator === '-') { $answer = (string)($a - $b); }
+    else { $answer = (string)($a * $b); }
 
     $stmt = $conn->prepare("INSERT INTO daily_quiz (question, answer, quiz_date) VALUES (?, ?, ?)");
     $stmt->bind_param("sss", $question, $answer, $today);
